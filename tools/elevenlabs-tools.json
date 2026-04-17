@@ -1,0 +1,29 @@
+{
+  "upstreamServerJsonUrl": "https://raw.githubusercontent.com/elevenlabs/elevenlabs-mcp/main/server.json",
+  "tools": [
+    { "constantName": "TextToSpeech", "toolName": "text_to_speech" },
+    { "constantName": "SpeechToText", "toolName": "speech_to_text" },
+    { "constantName": "TextToSoundEffects", "toolName": "text_to_sound_effects" },
+    { "constantName": "SpeechToSpeech", "toolName": "speech_to_speech" },
+    { "constantName": "IsolateAudio", "toolName": "isolate_audio" },
+    { "constantName": "ComposeMusic", "toolName": "compose_music" },
+    { "constantName": "CreateCompositionPlan", "toolName": "create_composition_plan" },
+    { "constantName": "PlayAudio", "toolName": "play_audio" },
+    { "constantName": "SearchVoices", "toolName": "search_voices" },
+    { "constantName": "GetVoice", "toolName": "get_voice" },
+    { "constantName": "VoiceClone", "toolName": "voice_clone" },
+    { "constantName": "TextToVoice", "toolName": "text_to_voice" },
+    { "constantName": "CreateVoiceFromPreview", "toolName": "create_voice_from_preview" },
+    { "constantName": "SearchVoiceLibrary", "toolName": "search_voice_library" },
+    { "constantName": "ListModels", "toolName": "list_models" },
+    { "constantName": "CheckSubscription", "toolName": "check_subscription" },
+    { "constantName": "CreateAgent", "toolName": "create_agent" },
+    { "constantName": "ListAgents", "toolName": "list_agents" },
+    { "constantName": "GetAgent", "toolName": "get_agent" },
+    { "constantName": "AddKnowledgeBaseToAgent", "toolName": "add_knowledge_base_to_agent" },
+    { "constantName": "GetConversation", "toolName": "get_conversation" },
+    { "constantName": "ListConversations", "toolName": "list_conversations" },
+    { "constantName": "MakeOutboundCall", "toolName": "make_outbound_call" },
+    { "constantName": "ListPhoneNumbers", "toolName": "list_phone_numbers" }
+  ]
+}

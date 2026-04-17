@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RunSettings>
+  <DataCollectionRunSettings>
+    <DataCollectors>
+      <DataCollector friendlyName="XPlat Code Coverage">
+        <Configuration>
+          <Format>cobertura</Format>
+          <Include>[ElevenLabs.McpClient*]*,[ElevenLabs.McpClient.SkAdapter*]*</Include>
+          <ExcludeByFile>**/obj/**,**/*.g.cs,**/*AssemblyInfo.cs</ExcludeByFile>
+          <Exclude>[*.Tests]*,[xunit.*]*,[NSubstitute*]*</Exclude>
+          <SkipAutoProps>true</SkipAutoProps>
+          <Threshold>70</Threshold>
+          <ThresholdType>line,branch,method</ThresholdType>
+          <ThresholdStat>total</ThresholdStat>
+        </Configuration>
+      </DataCollector>
+    </DataCollectors>
+  </DataCollectionRunSettings>
+</RunSettings>

@@ -1,0 +1,34 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>ElevenLabs.McpClient.SkAdapter</RootNamespace>
+    <AssemblyName>ElevenLabs.McpClient.SkAdapter</AssemblyName>
+    <PackageId>ElevenLabs.McpClient.SkAdapter</PackageId>
+    <Version>0.1.0</Version>
+    <Authors>ElevenLabs</Authors>
+    <Description>Semantic Kernel adapter package for ElevenLabs.McpClient.</Description>
+    <PackageTags>elevenlabs;mcp;semantic-kernel;plugin</PackageTags>
+    <RepositoryUrl>https://github.com/elevenlabs/elevenlabs-mcp</RepositoryUrl>
+    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <GenerateDocumentationFile>true</GenerateDocumentationFile>
+    <NoWarn>$(NoWarn);1591</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.SemanticKernel" Version="1.74.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\ElevenLabs.McpClient\ElevenLabs.McpClient.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="README.md" Pack="true" PackagePath="\" />
+  </ItemGroup>
+
+</Project>

@@ -1,0 +1,98 @@
+name: Release
+
+on:
+  release:
+    types:
+      - published
+  workflow_dispatch:
+
+permissions:
+  packages: write
+  contents: write
+
+jobs:
+  quality-gate:
+    name: Quality Gate (release)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+      - name: Restore
+        run: dotnet restore ElevenLabs.McpClient.sln
+      - name: Verify formatting
+        run: dotnet format ElevenLabs.McpClient.sln --verify-no-changes --no-restore
+      - name: Verify generated code
+        run: dotnet run --project tools/ElevenLabs.McpClient.Codegen -- verify
+      - name: Build (analyzers)
+        run: dotnet build ElevenLabs.McpClient.sln -c Release --no-restore -p:RunAnalyzers=true -p:EnableNETAnalyzers=true
+      - name: Test
+        run: dotnet test tests/ElevenLabs.McpClient.Tests/ElevenLabs.McpClient.Tests.csproj --no-build -c Release --verbosity normal --collect:"XPlat Code Coverage" --settings coverlet.runsettings
+
+  pack:
+    name: Pack NuGet
+    needs: quality-gate
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      - name: Restore
+        run: dotnet restore ElevenLabs.McpClient.sln
+
+      - name: Build
+        run: dotnet build ElevenLabs.McpClient.sln -c Release --no-restore
+
+      - name: Pack core client
+        run: dotnet pack src/ElevenLabs.McpClient/ElevenLabs.McpClient.csproj -c Release -o nupkg --no-build --no-restore
+
+      - name: Pack SK adapter
+        run: dotnet pack src/ElevenLabs.McpClient.SkAdapter/ElevenLabs.McpClient.SkAdapter.csproj -c Release -o nupkg --no-build --no-restore
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: nupkg
+          path: nupkg/*.nupkg
+
+  publish-nuget:
+    name: Publish to NuGet.org
+    needs: pack
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: nupkg
+
+      - name: Validate NuGet API key
+        shell: bash
+        run: |
+          if [ -z "${{ secrets.NUGET_API_KEY }}" ]; then
+            echo "NUGET_API_KEY secret is missing or empty."
+            echo "Add it in: Settings → Secrets and variables → Actions."
+            exit 1
+          fi
+
+      - name: Push to NuGet
+        run: dotnet nuget push "*.nupkg" --api-key "${{ secrets.NUGET_API_KEY }}" --source "https://api.nuget.org/v3/index.json" --skip-duplicate
+
+  release-assets:
+    name: Attach to GitHub Release
+    needs: pack
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: nupkg
+
+      - uses: softprops/action-gh-release@v2
+        with:
+          files: "*.nupkg"
+          generate_release_notes: true
+          tag_name: ${{ github.event.release.tag_name || github.ref_name }}
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
